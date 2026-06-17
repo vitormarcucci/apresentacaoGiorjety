@@ -1,0 +1,363 @@
+/* Estilos Globais e Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+/* Cabeçalho com Logo à Esquerda */
+header {
+    background-color: #1a2530;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+header figure img {
+    max-height: 70px;
+    width: auto;
+}
+
+header section {
+    text-align: left;
+}
+
+/* Menu Vertical com DropDown Vertical */
+nav {
+    background-color: #2c3e50;
+    width: 100%;
+}
+
+/* Espaço da logo no Menu Lateral */
+nav figure {
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 1px solid #1a2530;
+    background-color: #17202a;
+}
+
+nav figure img {
+    max-width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+nav > ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+nav > ul > li {
+    position: relative;
+    border-bottom: 1px solid #34495e;
+}
+
+nav > ul > li > a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav > ul > li > a:hover {
+    background-color: #34495e;
+}
+
+nav ul ul {
+    display: none;
+    flex-direction: column;
+    list-style: none;
+    background-color: #34495e;
+}
+
+nav ul li:hover > ul {
+    display: flex;
+}
+
+nav ul ul a {
+    display: block;
+    padding: 10px 20px 10px 40px;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+nav ul ul a:hover {
+    background-color: #2c3e50;
+}
+
+main {
+    flex: 1;
+    padding: 30px;
+    background-color: white;
+}
+
+/* Tipografia e espaçamentos gerais */
+h2 {
+    margin-bottom: 15px;
+    color: #1a2530;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 5px;
+}
+
+article.texto-corrido {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+article.texto-corrido h3 {
+    margin: 15px 0 10px 0;
+    color: #2c3e50;
+}
+
+/* Componente: Barra de Busca Estilo Imagem */
+section.busca-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+section.busca-topo h2 {
+    border: none;
+    margin: 0;
+    font-size: 1.4em;
+}
+
+section.busca-topo input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+section.busca-topo button {
+    padding: 12px 30px;
+    background-color: #243b55;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+/* Componente: Grid de Carros (Fiel à imagem enviada) */
+section.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+article.car-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+figure.car-image {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background-color: #ccc;
+}
+
+figure.car-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Setas e Estrela Fictícias na Imagem */
+figure.car-image::before,
+figure.car-image::after {
+    content: "❮";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 0.8em;
+    cursor: pointer;
+}
+figure.car-image::before { left: 10px; }
+figure.car-image::after { content: "❯"; right: 10px; }
+
+figure.car-image span.star {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+    font-size: 1.5em;
+    text-shadow: 1px 1px 2px black;
+}
+
+section.car-details {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+section.car-details h3 {
+    font-size: 1em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+section.car-details p.ano-loja {
+    font-size: 0.85em;
+    color: #777;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+section.car-details p.preco {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #333;
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+footer.car-meta {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    font-size: 0.75em;
+    color: #888;
+    font-weight: bold;
+}
+
+/* Fotos Institucionais */
+figure.foto-loja {
+    margin: 20px 0;
+    text-align: center;
+}
+figure.foto-loja img {
+    max-width: 50%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+figure.foto-loja figcaption {
+    margin-top: 10px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Formulário */
+section.contato-conteudo {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    flex: 1;
+}
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    padding: 12px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+button[type="button"] { background-color: #27ae60; color: white; }
+button[type="reset"] { background-color: #c0392b; color: white; }
+
+aside.promocao-contato {
+    background-color: #f8f9fa;
+    border-left: 5px solid #27ae60;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    line-height: 1.6;
+    max-width: 360px;
+    padding: 20px;
+}
+
+aside.promocao-contato h3 {
+    color: #1a2530;
+    margin-bottom: 12px;
+}
+
+aside.promocao-contato p {
+    margin-bottom: 12px;
+}
+
+aside.promocao-contato p:last-child {
+    margin-bottom: 0;
+}
+
+.escondido { display: none; }
+#confirmacao article {
+    background-color: #e8f5e9;
+    border: 1px solid #27ae60;
+    margin-top: 20px;
+    padding: 20px;
+}
+#confirmacao button {
+    background-color: #2980b9;
+    color: white;
+    width: 100%;
+}
+
+footer {
+    background-color: #1a2530;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+/* Media Queries (Exigência: max-width 767px e min-width 992px) */
+@media (max-width: 767px) {
+    body { flex-direction: column; }
+    nav { width: 100%; }
+    section.busca-topo { flex-direction: column; align-items: stretch; }
+    section.contato-conteudo { flex-direction: column; }
+    aside.promocao-contato { max-width: 100%; }
+}
+@media (min-width: 992px) {
+    body { flex-direction: row; flex-wrap: wrap; }
+    header, footer { width: 100%; }
+    nav { width: 250px; min-height: calc(100vh - 120px); }
+    main { width: calc(100% - 250px); display: flex; flex-direction: column; }
+}

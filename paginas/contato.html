@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - AutoPrime</title>
+    <link rel="icon" href="../imagens/favico.ico">
+    <link rel="stylesheet" href="../layout/style.css">
+</head>
+
+<body>
+
+    <header>
+        <figure>
+            <img src="../imagens/logoAutoPrime.png" alt="Logo AutoPrime">
+        </figure>
+
+        <section>
+            <h1>AutoPrime Seminovos</h1>
+            <p>A nova referência em veículos premium de Boituva e região</p>
+        </section>
+    </header>
+
+    <nav>
+        <figure>
+            <img src="../imagens/logoAutoPrime.png" alt="Logo AutoPrime">
+        </figure>
+
+        <ul>
+            <li><a href="../index.html">Início</a></li>
+
+            <li>
+                <a href="#">Catálogo ></a>
+                <ul>
+                    <li><a href="../paginas/veiculos.html">Todos os Veículos</a></li>
+                    <li><a href="../paginas/sedans.html">Sedans</a></li>
+                    <li><a href="../paginas/suvs.html">SUVs</a></li>
+                </ul>
+            </li>
+
+            <li><a href="../paginas/sobre.html">Sobre a Loja</a></li>
+            <li><a href="../paginas/contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>Envie sua proposta</h2>
+
+            <section class="contato-conteudo">
+
+            <form id="meuFormulario">
+
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="telefone">Telefone / WhatsApp:</label>
+                <input type="tel" id="telefone" name="telefone" required>
+
+                <label for="dataNascimento">Data de Nascimento:</label>
+                <input type="date" id="dataNascimento" name="dataNascimento" required>
+
+                <label for="conheceu">Como nos conheceu?</label>
+
+                <select id="conheceu" name="conheceu" required>
+                    <option value="" disabled selected>
+                        Selecione uma opção
+                    </option>
+                    <option value="Google">Google</option>
+                    <option value="Redes Sociais">Redes Sociais</option>
+                    <option value="Indicação">Indicação de Amigo</option>
+                </select>
+
+                <label for="mensagem">Detalhes da Proposta:</label>
+
+                <textarea
+                    id="mensagem"
+                    name="mensagem"
+                    rows="4"
+                    required>
+                </textarea>
+
+                <button type="button" onclick="exibirDados()">
+                    Revisar Dados
+                </button>
+
+                <button type="reset">
+                    Limpar Dados
+                </button>
+
+            </form>
+
+            <aside class="promocao-contato">
+                <h3>Desconto especial na avaliação</h3>
+
+                <p>
+                    Informe no campo da proposta que deseja trocar seu veículo
+                    usado e ganhe <strong>5% de desconto</strong> na taxa de
+                    documentação.
+                </p>
+
+                <p>
+                    A condição é válida para propostas enviadas pelo site e
+                    analisadas pela equipe AutoPrime.
+                </p>
+            </aside>
+
+            </section>
+        </section>
+
+        <section id="confirmacao" class="escondido">
+
+            <article>
+
+                <h3>Confirme seus dados antes de enviar:</h3>
+
+                <p>
+                    <strong>Nome:</strong>
+                    <span id="outNome"></span>
+                </p>
+
+                <p>
+                    <strong>E-mail:</strong>
+                    <span id="outEmail"></span>
+                </p>
+
+                <p>
+                    <strong>Telefone:</strong>
+                    <span id="outTelefone"></span>
+                </p>
+
+                <p>
+                    <strong>Data de Nascimento:</strong>
+                    <span id="outData"></span>
+                </p>
+
+                <p>
+                    <strong>Como nos conheceu:</strong>
+                    <span id="outConheceu"></span>
+                </p>
+
+                <p>
+                    <strong>Mensagem:</strong>
+                    <span id="outMensagem"></span>
+                </p>
+
+                <button type="button" onclick="confirmarEnvio()">
+                    Confirmar e Enviar
+                </button>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <address>
+            AutoPrime Seminovos<br>
+            Avenida do Trabalhador<br>
+            Boituva - SP
+        </address>
+    </footer>
+
+    <script src="../script/script.js"></script>
+
+</body>
+</html>
